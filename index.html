@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mountain Harvest – Lesotho Startup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+        }
+
+        header {
+            background: #2c5e2e;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd966;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            min-height: 60vh;
+        }
+
+        h1, h2 {
+            color: #2c5e2e;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            border-left: 5px solid #ffd966;
+            padding-left: 1rem;
+        }
+
+        h2 {
+            margin-top: 2rem;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(44,94,46,0.85), rgba(44,94,46,0.85)), url('https://picsum.photos/id/104/1200/400');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            border: none;
+            color: white;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffd966;
+            color: #2c5e2e;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #ffc107;
+            transform: scale(1.05);
+        }
+
+        .story-content {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .story-content img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            margin: 1rem 0;
+            border-radius: 10px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            padding-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            margin: 1rem 0 0.5rem;
+            color: #2c5e2e;
+        }
+
+        .price {
+            display: inline-block;
+            background: #2c5e2e;
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-grid form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-grid input, .contact-grid select, .contact-grid textarea {
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .contact-grid input:focus, .contact-grid select:focus, .contact-grid textarea:focus {
+            outline: none;
+            border-color: #2c5e2e;
+        }
+
+        footer {
+            background: #2c5e2e;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #2c5e2e;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .story-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌾 Mountain Harvest</div>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('products')">Products</a></li>
+                <li><a onclick="showPage('business')">Business Model</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="content">
+        <!-- HOME PAGE -->
+        <div id="home">
+            <section class="hero">
+                <h1>From Lesotho's Highlands to Your Table</h1>
+                <p>We empower local farmers by transforming indigenous crops into healthy, delicious products.</p>
+                <button class="btn" onclick="showPage('products')">Explore Our Products</button>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <h3>200+</h3>
+                    <p>Farmers Partnered</p>
+                </div>
+                <div class="stat-card">
+                    <h3>25+</h3>
+                    <p>Local Jobs Created</p>
+                </div>
+                <div class="stat-card">
+                    <h3>4</h3>
+                    <p>Districts in Lesotho</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Our Story</h2>
+                <div class="story-content">
+                    <img src="https://picsum.photos/id/116/400/250" alt="Lesotho farmer">
+                    <div>
+                        <p><strong>Mountain Harvest</strong> was born in Maseru, Lesotho, in 2023. Our founder, Thabo Mokoena, grew up in a farming family in the highlands of Leribe and saw how hard it was for small‑scale farmers to get fair prices for their produce.</p>
+                        <p>He decided to create a brand that processes traditional Lesotho crops like sorghum, moringa, and beans into high‑value products – creating jobs, preserving local heritage, and connecting Basotho farmers to modern markets.</p>
+                        <p>Today, we work with over 200 farmers across <strong>Leribe, Butha‑Buthe, Maseru, and Mafeteng</strong>. Our products are sold in local supermarkets and we're expanding to international buyers.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Watch Our Journey</h2>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://youtu.be/i1qk_ycNzpY" title="Mountain Harvest Promotional Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p style="text-align: center; margin-top: 0.5rem;">A glimpse into our mission – empowering Lesotho's rural communities.</p>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" style="display: none;">
+            <h1>About Us</h1>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 2rem;">
+                <div>
+                    <h2>Our Mission</h2>
+                    <p>To build a sustainable food system in Lesotho by connecting small‑scale farmers to modern markets while preserving traditional crops and creating local jobs.</p>
+                    <h2 style="margin-top: 1.5rem;">Our Vision</h2>
+                    <p>A Lesotho where every farmer can thrive, and the world enjoys the unique taste of our highlands.</p>
+                    <h2 style="margin-top: 1.5rem;">Our Values</h2>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>🤝 Fair trade and ethical sourcing</li>
+                        <li>🌱 Environmental sustainability</li>
+                        <li>📚 Empowering local communities</li>
+                        <li>✨ Quality and authenticity</li>
+                    </ul>
+                </div>
+                <img src="https://picsum.photos/id/104/400/300" alt="Mountain Harvest Team" style="border-radius: 10px; width: 100%;">
+            </div>
+
+            <h2>Meet Our Founders</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin: 2rem 0;">
+                <div style="text-align: center; max-width: 200px;">
+                    <img src="https://picsum.photos/id/64/200/200" style="width: 100%; border-radius: 50%;">
+                    <h3 style="margin-top: 0.5rem;">Thabo Mokoena</h3>
+                    <p>CEO & Founder</p>
+                    <p style="font-size: 0.9rem; color: #666;">From Leribe, Lesotho</p>
+                </div>
+                <div style="text-align: center; max-width: 200px;">
+                    <img src="https://picsum.photos/id/65/200/200" style="width: 100%; border-radius: 50%;">
+                    <h3 style="margin-top: 0.5rem;">Lerato Ntsane</h3>
+                    <p>Head of Operations</p>
+                    <p style="font-size: 0.9rem; color: #666;">From Maseru, Lesotho</p>
+                </div>
+                <div style="text-align: center; max-width: 200px;">
+                    <img src="https://picsum.photos/id/66/200/200" style="width: 100%; border-radius: 50%;">
+                    <h3 style="margin-top: 0.5rem;">Mpho Khasi</h3>
+                    <p>Community Relations</p>
+                    <p style="font-size: 0.9rem; color: #666;">From Butha-Buthe, Lesotho</p>
+                </div>
+            </div>
+
+            <h2>Our Partners</h2>
+            <ul style="background: #f0f0f0; padding: 1.5rem 2rem; border-radius: 10px; list-style: none;">
+                <li style="margin: 0.5rem 0;">🤝 <a href="https://www.undp.org/lesotho" target="_blank" style="color: #2c5e2e;">UNDP Lesotho</a> – Supporting rural development</li>
+                <li style="margin: 0.5rem 0;">🤝 <a href="https://www.centralbank.org.ls" target="_blank" style="color: #2c5e2e;">Central Bank of Lesotho</a> – Financial inclusion partner</li>
+                <li style="margin: 0.5rem 0;">🤝 Lesotho Farmers' Cooperative – On‑ground collaboration</li>
+                <li style="margin: 0.5rem 0;">🤝 Ministry of Agriculture, Lesotho – Policy support</li>
+            </ul>
+        </div>
+
+        <!-- PRODUCTS PAGE -->
+        <div id="products" style="display: none;">
+            <h1>Our Products</h1>
+            <p style="font-size: 1.1rem;">All products are made from 100% Lesotho‑grown ingredients, processed in our Maseru facility.</p>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://picsum.photos/id/127/300/200" alt="Sorghum Flour">
+                    <h3>Traditional Sorghum Flour</h3>
+                    <p>Stone‑ground, perfect for papa and porridge. Rich in fiber and iron.</p>
+                    <span class="price">M30 / kg</span>
+                </div>
+                <div class="product-card">
+                    <img src="https://picsum.photos/id/128/300/200" alt="Moringa Powder">
+                    <h3>Organic Moringa Powder</h3>
+                    <p>High in vitamins A, C, and E. Great for smoothies and teas.</p>
+                    <span class="price">M50 / 100g</span>
+                </div>
+                <div class="product-card">
+                    <img src="https://picsum.photos/id/129/300/200" alt="Bean Mix">
+                    <h3>Highland Bean Mix</h3>
+                    <p>Four varieties of locally grown beans – nutritious and delicious.</p>
+                    <span class="price">M40 / 500g</span>
+                </div>
+                <div class="product-card">
+                    <img src="https://picsum.photos/id/130/300/200" alt="Sorghum Grain">
+                    <h3>Whole Sorghum Grain</h3>
+                    <p>Traditional Lesotho sorghum, perfect for malting and cooking.</p>
+                    <span class="price">M25 / kg</span>
+                </div>
+            </div>
+
+            <h2>Wholesale Pricing</h2>
+            <ul style="background: #f0f0f0; padding: 1.5rem 2rem; border-radius: 10px; list-style: none;">
+                <li style="margin: 0.75rem 0; border-bottom: 1px dashed #ccc; padding-bottom: 0.5rem;">🌾 Sorghum Flour – <strong>M25/kg</strong> (10kg+ orders)</li>
+                <li style="margin: 0.75rem 0; border-bottom: 1px dashed #ccc; padding-bottom: 0.5rem;">🌿 Moringa Powder – <strong>M40/100g</strong> (50 units+)</li>
+                <li style="margin: 0.75rem 0; border-bottom: 1px dashed #ccc; padding-bottom: 0.5rem;">🫘 Highland Bean Mix – <strong>M35/500g</strong> (20kg+ orders)</li>
+                <li style="margin: 0.75rem 0;">📦 Custom blends and bulk orders – <strong>Contact for quote</strong></li>
+            </ul>
+
+            <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 10px; margin-top: 2rem; text-align: center;">
+                <h3 style="color: #2c5e2e;">Looking for a specific product?</h3>
+                <p>We do custom processing for schools, restaurants, and NGOs.</p>
+                <button class="btn" onclick="showPage('contact')">Contact Us for Custom Orders</button>
+            </div>
+        </div>
+
+        <!-- BUSINESS MODEL PAGE -->
+        <div id="business" style="display: none;">
+            <h1>Our Business Model</h1>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; margin: 1rem 0;">
+                <img src="https://picsum.photos/id/13/500/300" style="width: 100%; max-width: 500px; border-radius: 10px;">
+                <div>
+                    <h2>How We Create Impact</h2>
+                    <p>We operate a <strong>triple‑bottom‑line</strong> model: <strong style="color: #2c5e2e;">People, Planet, Profit</strong>.</p>
+                    <ul style="margin-top: 1rem; list-style: none;">
+                        <li style="margin: 0.75rem 0;">🤝 <strong>Fair Trade Sourcing:</strong> We buy directly from farmers at 20% above market price</li>
+                        <li style="margin: 0.75rem 0;">🏭 <strong>Local Processing:</strong> All manufacturing happens in Maseru, creating 25+ full‑time jobs</li>
+                        <li style="margin: 0.75rem 0;">🚚 <strong>Direct Sales:</strong> We sell to local supermarkets, restaurants, and export through our online store</li>
+                        <li style="margin: 0.75rem 0;">🌍 <strong>Export Ready:</strong> Our products meet international quality standards</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Revenue Streams</h2>
+            <ul style="background: #e8f5e9; padding: 1.5rem 2rem; border-radius: 10px; list-style: none;">
+                <li style="margin: 0.75rem 0;">🏪 <strong>Retail sales in Lesotho</strong> – Pick n Pay, OK Foods, local markets</li>
+                <li style="margin: 0.75rem 0;">🌍 <strong>Export to South Africa and Europe</strong> – B2B wholesale</li>
+                <li style="margin: 0.75rem 0;">📦 <strong>Direct online orders</strong> – Coming Q3 2025</li>
+                <li style="margin: 0.75rem 0;">🤝 <strong>Corporate bulk sales</strong> – Schools, NGOs, and institutions</li>
+            </ul>
+
+            <h2>Investment Opportunity</h2>
+            <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 10px; border-left: 4px solid #ffd966;">
+                <p>We're seeking <strong style="font-size: 1.2rem;">M500,000</strong> to scale our processing facility and launch an e‑commerce platform.</p>
+                <p><strong>Investor benefits:</strong></p>
+                <ul style="margin: 1rem 0 1rem 1.5rem;">
+                    <li>Equity stake in the company</li>
+                    <li>Seat on our advisory board</li>
+                    <li>First access to new products</li>
+                    <li>Quarterly impact reports</li>
+                </ul>
+                <button class="btn" onclick="showPage('contact')">Become an Investor →</button>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" style="display: none;">
+            <h1>Get in Touch</h1>
+            <div class="contact-grid">
+                <div>
+                    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h2>Contact Information</h2>
+                        <p><strong>📍 Address:</strong> 25 Moshoeshoe Road, Maseru, Lesotho</p>
+                        <p><strong>📞 Phone:</strong> +266 1234 5678</p>
+                        <p><strong>📧 Email:</strong> hello@mountainharvest.co.ls</p>
+                        <p><strong>🕒 Office Hours:</strong> Mon-Fri, 8:00 AM – 5:00 PM</p>
+                        
+                        <h2 style="margin-top: 1.5rem;">Follow Us</h2>
+                        <ul style="list-style: none; display: flex; gap: 1rem; margin-top: 0.5rem;">
+                            <li><a href="#" style="background: #2c5e2e; color: white; padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none;">📘 Facebook</a></li>
+                            <li><a href="#" style="background: #2c5e2e; color: white; padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none;">📸 Instagram</a></li>
+                            <li><a href="#" style="background: #2c5e2e; color: white; padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none;">🔗 LinkedIn</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <form action="#" method="post" style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h2>Send Us a Message</h2>
+                        <input type="text" name="name" placeholder="Your Full Name" required style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 1rem;">
+                        <input type="email" name="email" placeholder="Email Address" required style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 1rem;">
+                        <input type="tel" name="phone" placeholder="Phone Number (optional)" style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 1rem;">
+                        <select name="interest" style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 1rem;">
+                            <option value="">I am interested in...</option>
+                            <option value="volunteer">Volunteering</option>
+                            <option value="investor">Investment opportunity</option>
+                            <option value="partner">Partnership inquiry</option>
+                            <option value="products">Buying products (wholesale)</option>
+                            <option value="products">Buying products (retail)</option>
+                        </select>
+                        <textarea rows="5" placeholder="Your message..." style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 1rem;"></textarea>
+                        <button type="submit" class="btn" style="width: 100%;">Send Message →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Mountain Harvest – Empowering Lesotho's farmers. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Proudly Basotho | Made in Lesotho 🇱🇸</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('about').style.display = 'none';
+            document.getElementById('products').style.display = 'none';
+            document.getElementById('business').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
